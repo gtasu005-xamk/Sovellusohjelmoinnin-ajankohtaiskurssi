@@ -106,16 +106,16 @@ Skip stretch tickets you did not do. Stretch: Status, PR, and Used AI? for each 
 
 ### S5-09 — Structured response parsing (Must)
 
-- **Status:**
-- **PR / commit:**
+- **Status:** Done
+- **PR / commit:** S5-09: Structured response parsing
 - **Demonstration:**
   1. **Do this:** From `/ai/insights` (or the Insights UI), show a parsed payload that includes `summary`, `strengths`, `recommendations`, and `caveats`.
   2. **Capture:** Screenshot of the JSON or UI sections naming all four fields.
   3. **Must show:** All four structured fields present (not a single undifferentiated blob of prose only).
   4. **Must not show:** Tokens or another user’s insights.
   5. **Save as:** `docs/reports/images/sprint-05/s5-09-structured.png`
-  6. **Caption (1–2 sentences):**
-- **Used AI?** Yes / No
+  6. **Caption (1–2 sentences):** POST /ai/insights palauttaa vastauksen jäsenneltynä neljään kenttään: summary, strengths, recommendations ja caveats
+- **Used AI?** Yes
 
 ### S5-10 — Timeouts and soft failure (Must)
 

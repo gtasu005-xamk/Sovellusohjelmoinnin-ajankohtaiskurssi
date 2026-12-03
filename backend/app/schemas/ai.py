@@ -11,7 +11,7 @@ class InsightRequest(BaseModel):
 
 class InsightResponse(BaseModel):
     period: str
-    summary: str
-    strengths: list[str]
-    recommendations: list[str]
-    caveats: list[str]
+    summary: str = ""
+    strengths: list[str] = []
+    recommendations: list[str] = []
+    caveats: list[str] = []
