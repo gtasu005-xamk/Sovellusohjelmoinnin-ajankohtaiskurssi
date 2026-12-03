@@ -190,6 +190,19 @@ header {
   border-radius: 4px;
 }
 
+.insight-result {
+  margin: 16px 0;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.insight-caveats {
+  padding: 8px 12px;
+  border: 1px solid #f59e0b;
+  border-radius: 4px;
+  background: rgba(245, 158, 11, 0.1);
+}
+
 .stat-widgets {
   display: flex;
   flex-wrap: wrap;

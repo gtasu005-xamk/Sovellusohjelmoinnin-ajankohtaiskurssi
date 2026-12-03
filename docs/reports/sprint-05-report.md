@@ -160,16 +160,16 @@ Fill this block only if you did the cache stretch (otherwise skip).
 
 ### S5-13 — Render structured insight (Must)
 
-- **Status:**
-- **PR / commit:**
+- **Status:** Done 
+- **PR / commit:** S5-13 — Render structured insight
 - **Demonstration:**
   1. **Do this:** Generate an insight on the Insights page so all four fields render.
   2. **Capture:** Screenshot of the page with `summary`, `strengths`, `recommendations`, and `caveats` visible.
   3. **Must show:** All four fields on the page (labels or clear sections).
   4. **Must not show:** Tokens; crop unrelated PII if needed.
   5. **Save as:** `docs/reports/images/sprint-05/s5-13-insights.png`
-  6. **Caption (1–2 sentences):**
-- **Used AI?** Yes / No
+  6. **Caption (1–2 sentences):** Listat ovat bulletteina ja rajoitukset näkyvät omassa korostetussa laatikossa.
+- **Used AI?** No
 
 ### S5-14 — Loading and error UX (Must)
 

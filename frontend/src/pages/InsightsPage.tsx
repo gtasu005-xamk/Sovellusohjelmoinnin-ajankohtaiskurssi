@@ -2,6 +2,7 @@ import {useState, type FormEvent} from "react";
 import {useMutation} from "@tanstack/react-query";
 import {createInsight, failureMessage} from "../api/client.ts";
 import {ErrorBanner} from "../components/StatusMessage.tsx";
+import InsightResult from "../components/InsightResult.tsx";
 
 function InsightsPage() {
     const [period, setPeriod] = useState("week");
@@ -48,7 +49,7 @@ function InsightsPage() {
 
             {insight.isPending && <p>Malli miettii, tämä voi kestää noin minuutin.</p>}
             {insight.isError && <ErrorBanner message={failureMessage(insight.error)} />}
-            {insight.data && <pre style={{whiteSpace: "pre-wrap", overflowWrap: "anywhere"}}>{JSON.stringify(insight.data, null, 2)}</pre>}
+            {insight.data && <InsightResult insight={insight.data} />}
         </div>
     );
 }
