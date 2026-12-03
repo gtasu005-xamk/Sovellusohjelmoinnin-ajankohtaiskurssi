@@ -1,8 +1,19 @@
 import {useState, type FormEvent} from "react";
 import {useMutation} from "@tanstack/react-query";
-import {createInsight, failureMessage} from "../api/client.ts";
+import {ApiError, createInsight, failureMessage} from "../api/client.ts";
 import {ErrorBanner} from "../components/StatusMessage.tsx";
 import InsightResult from "../components/InsightResult.tsx";
+
+function insightErrorMessage(error: Error): string {
+    const detail = failureMessage(error);
+    if (error instanceof ApiError && error.status === 503) {
+        return `AI-valmennus ei ole juuri nyt käytettävissä. Tarkista että Ollama on käynnissä ja yritä uudelleen. (${detail})`;
+    }
+    if (error instanceof ApiError && error.status === 502) {
+        return `Malli palautti virheen. Yritä hetken päästä uudelleen. (${detail})`;
+    }
+    return `Valmennuksen luonti epäonnistui: ${detail}`;
+}
 
 function InsightsPage() {
     const [period, setPeriod] = useState("week");
@@ -47,8 +58,13 @@ function InsightsPage() {
                 </fieldset>
             </form>
 
-            {insight.isPending && <p>Malli miettii, tämä voi kestää noin minuutin.</p>}
-            {insight.isError && <ErrorBanner message={failureMessage(insight.error)} />}
+            {insight.isPending && (
+                <div className="insight-loading" role="status" aria-busy="true">
+                    <span className="spinner" />
+                    Malli miettii, tämä voi kestää noin minuutin.
+                </div>
+            )}
+            {insight.isError && <ErrorBanner message={insightErrorMessage(insight.error)} />}
             {insight.data && <InsightResult insight={insight.data} />}
         </div>
     );
