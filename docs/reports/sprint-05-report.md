@@ -199,16 +199,16 @@ Fill this block only if you did the cache stretch (otherwise skip).
 
 ### S5-16 — Dashboard CTA to Insights (Should)
 
-- **Status:**
-- **PR / commit:**
+- **Status:** Done 
+- **PR / commit:** S5-16: Dashboard CTA to Insights
 - **Demonstration:** (only if you did this ticket)
   1. **Do this:** Open Dashboard and use the link/CTA to Insights; confirm navigation works.
   2. **Capture:** Screenshot of the CTA and the Insights page after click.
   3. **Must show:** Dashboard entry point to Insights.
   4. **Must not show:** Tokens.
   5. **Save as:** `docs/reports/images/sprint-05/s5-16-cta.png`
-  6. **Caption (1–2 sentences):**
-- **Used AI?** Yes / No
+  6. **Caption (1–2 sentences):** Etusivun tilastojen alla on linkki "Pyydä AI-Coachilta vinkki tälle jaksolle", joka vie AI-Coach-sivulle.
+- **Used AI?**  No
 
 ### Stretch (only if you did them)
 

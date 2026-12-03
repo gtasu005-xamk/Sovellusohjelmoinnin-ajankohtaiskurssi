@@ -86,7 +86,7 @@ function DashboardPage() {
                 <EmptyState
                     title="Ei vielä päivättyjä sessioita."
                     linkTo="/sessions/new"
-                    linkText="Create your first session"
+                    linkText="Luo ensimmäinen sessio"
                 />
             );
         } else {
@@ -119,6 +119,9 @@ function DashboardPage() {
         </label>
         {widgets}
         {compareText && <p>{compareText}</p>}
+        <p>
+            <Link to="/insights" className="cta-link">Pyydä AI-Coachilta vinkki tälle jaksolle</Link>
+        </p>
 
         <h2>Tavoitteet</h2>
         {goalContent}
