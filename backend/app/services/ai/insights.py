@@ -14,6 +14,7 @@ from app.services.analytics import goal_period_range
 ## Välimuisti: sama käyttäjä + jakso (alku/loppu) + PROMPT_VERSION + focus -> palautetaan tallennettu insight.
 ## refresh=True tai uusi jakso -> kutsutaan mallia ja korvataan tallennettu.
 ## Nosta PROMPT_VERSION kun prompti muuttuu, niin vanhoja vastauksia ei käytetä.
+## Mallin nimi on mukana versiossa (esim. "1:qwen3.5:4b"), joten mallin vaihto ei palauta toisen mallin vastausta.
 ## Virheitä ei tallenneta, vain onnistuneet vastaukset.
 PROMPT_VERSION = "1"
 
@@ -23,8 +24,9 @@ async def generate_insights(db: Session, user: User, provider: AIProvider, perio
     today = datetime.now(timezone.utc).date()
     start, end = goal_period_range(period, today)
     focus_key = focus or ""
+    version = f"{PROMPT_VERSION}:{getattr(provider, 'model', '')}"
 
-    cached = ai_insight_repo.get_for_key(db, user.id, start, end, PROMPT_VERSION, focus_key)
+    cached = ai_insight_repo.get_for_key(db, user.id, start, end, version, focus_key)
     if cached is not None and not refresh:
         return {"period": period, **cached.content_json, "cached": True, "generated_at": cached.created_at}
 
@@ -39,7 +41,7 @@ async def generate_insights(db: Session, user: User, provider: AIProvider, perio
             period=period,
             period_start=start,
             period_end=end,
-            prompt_version=PROMPT_VERSION,
+            prompt_version=version,
             focus=focus_key,
             content_json=dict(insight),
         )

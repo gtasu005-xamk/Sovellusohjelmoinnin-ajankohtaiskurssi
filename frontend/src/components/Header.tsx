@@ -17,6 +17,7 @@ function Header({displayName, email, onLogout}: HeaderSpecs) {
             <Link to="/goals">Tavoitteet</Link>
             <Link to="/progress">Edistyminen</Link>
             <Link to="/insights">AI-Coach</Link>
+            <Link to="/settings">Asetukset</Link>
             <span>{displayName} ({email})</span>
             <button type="button" 
                     onClick={onLogout}>

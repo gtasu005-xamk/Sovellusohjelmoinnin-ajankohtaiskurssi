@@ -4,7 +4,7 @@ Copy this file to `docs/reports/sprint-05.md` in **your** repo and fill the blan
 
 | Field | Your answer |
 | ----- | ----------- |
-| **Dates** | |
+| **Dates** |3/12/2026 |
 | **Names** |Tatu Suuripää |
 | **Repo URL** |https://github.com/gtasu005-xamk/Sovellusohjelmoinnin-ajankohtaiskurssi |
 | **Branch** |master |
@@ -16,6 +16,8 @@ Tickets: [sprint-05-tickets.md](../tickets/sprint-05-tickets.md) · Index: [../R
 From the tickets: give users personalized feedback from local AI, with a clean path to a future cloud LLM. You are done when Ollama + history yields structured insight fields; downtime/timeout fails softly; a `CloudProvider` stub exists and `AI_PROVIDER` selects the provider; the Insights page renders results from **only** the logged-in user’s data; classmate-facing pull docs exist.
 
 In your words (2–3 sentences): did you meet that, and what is still rough?
+
+Tavoite täyttyi: Ollama antaa käyttäjän omista sessioista ja tavoitteista valmennuksen neljässä kentässä, ja jos Ollama on alhaalla tai ei vastaa ajoissa, sivu näyttää selkeän virheen eikä kaadu. `AI_PROVIDER` valitsee Ollaman tai Cloud-stubin, ja asennusohjeet ovat `docs/ollama.md`:ssä. Karkeaa on vielä nopeus: omalla koneella (4 Gt näytönohjain) vastaus kestää 15–40 sekuntia, ja näytönohjaimen muisti voi loppua jos muita ohjelmia on auki.
 
 ## Tickets
 
@@ -229,44 +231,48 @@ For each stretch below that you completed: Status, PR / commit, Used AI? Add Dem
 
 #### S5-S2 — Model picker (if done)
 
-- **Status:**
-- **PR / commit:**
+- **Status:** Done
+- **PR / commit:** S5-S2: Model picker
 - **Demonstration:**
   1. **Do this:** Open the model picker; select a model; generate an insight.
   2. **Capture:** Screenshot of the picker and resulting insight.
   3. **Must show:** Model selection affecting the Insights request.
   4. **Must not show:** Tokens.
   5. **Save as:** `docs/reports/images/sprint-05/s5-s2-model-picker.png`
-  6. **Caption (1–2 sentences):**
-- **Used AI?** Yes / No
+  6. **Caption (1–2 sentences):** Asetuksista valittu malli lähtee mukaan AI-Coachin pyyntöön
+- **Used AI?** Yes
 
 ## How we worked
 
 Sprint 5 is **three weeks**.
 
-- **Week 1** (Ollama install, provider protocol, factory):
-- **Week 2** (context, `/ai/insights`, structured parse, soft failure):
-- **Week 3** (Insights UI + setup docs):
-- Who did what:
-- One blocker and how you unblocked it:
+- **Week 1** (Ollama install, provider protocol, factory): Asensin Ollaman ja `qwen3.5:4b`-mallin koneelle. Tein `AIProvider`-rajapinnan, Ollama-providerin httpx:llä, Cloud-stubin ja factoryn joka valitsee providerin `AI_PROVIDER`-asetuksesta. Lisäksi valinnainen Ollama-profiili Composeen.
+- **Week 2** (context, `/ai/insights`, structured parse, soft failure): Context builder kokoaa jakson tilastot, tavoitteet ja rajatun määrän sessioita. `/ai/insights`-endpoint, mallin vastauksen jäsennys neljään kenttään, timeoutit (503/502) ja välimuisti, ettei samaa jaksoa kysytä mallilta joka kerta.
+- **Week 3** (Insights UI + setup docs): AI-Coach-sivu, vastauksen näyttäminen osioina, latausilmaisin ja virheviestit, Ollaman asennusohjeet ja Dashboardin linkki. Lopuksi stretchit: streaming ja mallin valinta asetuksista.
+- Who did what: Tein kaikki osiot.
+- One blocker and how you unblocked it: Ollama palautti välillä virheen 500, ja lokissa luki `cudaMalloc failed: out of memory`. Näytönohjaimen muisti (4 Gt) oli täynnä muiden ohjelmien takia. Sulkemalla ylimääräiset ohjelmat ja käynnistämällä Ollaman uudelleen malli mahtui muistiin. Lisäsin tämän ohjeisiin.
 
 ## Decisions
 
 Two to four technical choices with why (for example timeout value, how you pack context, stub vs fake coaching).
 
-1.
-2.
+1. Timeout on 120 sekuntia ja sen voi muuttaa `OLLAMA_TIMEOUT_SECONDS`-asetuksella. Aluksi 60 s ei riittänyt, kun malli ladattiin ensimmäistä kertaa muistiin. Yhteyden muodostukselle on oma 5 s timeout, jotta "Ollama ei päällä" huomataan heti.
+2. Malliin lähetetään valmiiksi lasketut tilastot ja enintään 20 sessiota, muistiinpanot lyhennettynä 200 merkkiin. Näin prompti pysyy pienenä eikä mallin tarvitse laskea itse.
+3. Ollamalta pyydetään JSON-muotoinen vastaus (`format: json`), ja se jäsennetään aina samaan neljän kentän muotoon. Jos JSON on rikki, koko teksti näytetään yhteenvetona eikä pyyntö kaadu.
+4. Cloud-provider on pelkkä stub, joka palauttaa 503 "not configured". Valmennusta ei teeskennellä, ja maksullisia API-avaimia ei tarvita.
 
 ## What we learned
 
 Note what you actually used. Tools this sprint: Ollama, `AIProvider` protocol, httpx (or equivalent), Compose profiles (optional), structured JSON insights.
 
-- What clicked:
-- One thing you would do differently:
+- What clicked: Kun providerit toteuttavat saman rajapinnan, muu koodi ei tiedä kumpaa käytetään, ja testeissä mallin voi korvata feikillä joka vastaa heti. Myös virheiden muuttaminen omiksi poikkeusluokiksi ja niistä 503/502-vastauksiksi selkeytti virheiden käsittelyä.
+- One thing you would do differently: Tarkistaisin heti alussa, paljonko mallille riittää näytönohjaimen muistia ja kauanko vastaus kestää. Nyt timeoutia ja ohjeita piti korjata jälkikäteen.
 
 ## Carry-over
 
 Deferred Must/Should, stretch leftovers. Next is optional [Sprint 6 tickets](../tickets/sprint-06-tickets.md) (tests, security, deployment) or course handoff—say which you plan.
+
+Kaikki Must/Should-tiketit ja stretchit (välimuisti, streaming, mallin valinta) tehty. Suunnitelma on jatkaa Sprint 6:een (testit, tietoturva, julkaisu). Avoimia asioita: streaming ei käytä välimuistia, mallin valinta tallentuu vain selaimeen, ja backendin UTC-päivät vs. frontendin paikallinen aika on edelleen sama kuin Sprint 4:ssä.
 
 ## AI usage (sprint-level reflection)
 
@@ -276,12 +282,12 @@ Here, cover your **overall** AI use during this sprint (Cursor, ChatGPT, Copilot
 
 If you marked **No** on every ticket, write a short note that you did not use AI coding assistants this sprint (you may still answer verification / independence questions briefly).
 
-- **Where AI helped most this sprint** (themes, ticket IDs, or areas—not a ticket-by-ticket dump):
-- **What I typically accepted from AI suggestions:**
-- **What I typically rejected or reworked, and why:**
-- **How I verified AI-assisted work** (tests, `/docs`, manual demos, reviews):
-- **What I can now explain or do independently** that I relied on AI for earlier:
-- **Anything I would do differently with AI next sprint:**
+- **Where AI helped most this sprint** (themes, ticket IDs, or areas—not a ticket-by-ticket dump): Ollama-providerin httpx-kutsussa (S5-03), mallin vastauksen jäsennyksessä ja virheiden käsittelyssä (S5-09, S5-10), context builderissa (S5-07), välimuistissa (S5-11), streamingissa (S5-S1) sekä Composen Ollama-profiilissa ja asennusohjeissa (S5-06, S5-15).
+- **What I typically accepted from AI suggestions:** httpx-virheiden jaon (timeout, yhteysvirhe, HTTP-virhe), JSON-jäsennyksen varatoiminnon, SSE-viestien muodon ja ohjeiden virhetaulukon.
+- **What I typically rejected or reworked, and why:** Lyhensin pitkiä kommentteja ja ohjetekstejä ja pidin koodin samassa yksinkertaisessa tyylissä kuin muu projekti. Timeoutin arvoa muutin, kun 60 s ei riittänyt omalla koneella.
+- **How I verified AI-assisted work** (tests, `/docs`, manual demos, reviews): Ajoin pytestit (context builderille omat testit), kokeilin endpointit Swaggerissa oikealla Ollamalla ja Ollama sammutettuna, sekä tarkistin että välimuisti palauttaa saman vastauksen toisella kerralla. Streamingin tarkistin katsomalla, että teksti tulee sivulle paloina eikä kerralla.
+- **What I can now explain or do independently** that I relied on AI for earlier: Miten provider-rajapinta ja factory toimivat, miten ulkoisen palvelun virheet muutetaan selkeiksi HTTP-vastauksiksi ja miten Docker-kontista otetaan yhteys koneella pyörivään Ollamaan (`host.docker.internal`).
+- **Anything I would do differently with AI next sprint:** Kävisin ehdotukset läpi tiketin hyväksymiskriteerejä vasten ennen kuin otan ne käyttöön, jotta toteutus pysyy tiketin rajoissa eikä paisu turhaan.
 
 Do not paste secrets, full JWTs, or `.env` values.
 

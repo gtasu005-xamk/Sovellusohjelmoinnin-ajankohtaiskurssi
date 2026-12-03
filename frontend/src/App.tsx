@@ -12,6 +12,7 @@ import CalendarPage from "./pages/CalendarPage.tsx";
 import GoalsPage from "./pages/GoalsPage.tsx";
 import ProgressPage from "./pages/ProgressPage.tsx";
 import InsightsPage from "./pages/InsightsPage.tsx";
+import SettingsPage from "./pages/SettingsPage.tsx";
 
 function App() {
   
@@ -28,6 +29,7 @@ function App() {
               <Route path="/goals" element={<GoalsPage />} />
               <Route path="/progress" element={<ProgressPage />} />
               <Route path="/insights" element={<InsightsPage />} />
+              <Route path="/settings" element={<SettingsPage />} />
 
       </Route>
       

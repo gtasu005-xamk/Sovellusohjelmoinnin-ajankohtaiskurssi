@@ -74,6 +74,10 @@ API:n kautta: http://localhost:8000/docs → **Authorize** → `POST /ai/insight
 | `502` "AI provider returned an error (500)" | Ollama kaatui, usein näytönohjaimen muisti loppui (ks. alla) |
 | `503` "Cloud AI provider is not configured" | `AI_PROVIDER=cloud` |
 
+## Mallin vaihto (Asetukset)
+
+Oletusmalli on aina `.env`:n `OLLAMA_MODEL` (`qwen3.5:4b`). Asetukset-sivulla (`/settings`) voi valita toisen koneelle ladatun mallin, lista tulee `GET /ai/models` (Ollaman `/api/tags`). Valinta tallentuu selaimeen (localStorage) ja lähetetään `/ai/insights`-pyynnössä `model`-kenttänä. "Oletus" poistaa valinnan. Uusi malli ladataan esim. `ollama pull llama3.2:1b`. Cloud-providerilla lista on tyhjä ja kutsut palauttavat edelleen 503.
+
 ## Yleiset ongelmat
 
 - **Mallia ei ole ladattu** → `502 (404)`. Aja `ollama pull qwen3.5:4b` ja tarkista `ollama list`.

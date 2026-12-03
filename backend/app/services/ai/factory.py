@@ -14,3 +14,19 @@ def create_provider(name: str) -> AIProvider:
 
 def get_ai_provider() -> AIProvider:
     return create_provider(settings.AI_PROVIDER)
+
+
+def with_model(provider: AIProvider, model: str | None) -> AIProvider:
+    if model and isinstance(provider, OllamaProvider):
+        return OllamaProvider(provider.base_url, model, provider.timeout)
+    return provider
+
+
+async def list_models(provider: AIProvider) -> dict:
+    if not isinstance(provider, OllamaProvider):
+        return {"provider": "cloud", "default_model": None, "models": []}
+    return {
+        "provider": "ollama",
+        "default_model": provider.model,
+        "models": await provider.list_models(),
+    }

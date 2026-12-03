@@ -97,6 +97,19 @@ class OllamaProvider:
 
         return parse_insight(text)
 
+    async def list_models(self) -> list[str]:
+        try:
+            async with httpx.AsyncClient(timeout=httpx.Timeout(10, connect=5)) as client:
+                response = await client.get(f"{self.base_url}/api/tags")
+                response.raise_for_status()
+            return [model["name"] for model in response.json()["models"]]
+        except httpx.HTTPStatusError as e:
+            raise AIProviderError(f"AI provider returned an error ({e.response.status_code})")
+        except httpx.RequestError:
+            raise AIUnavailableError("AI service is not reachable, is Ollama running?")
+        except (ValueError, KeyError):
+            raise AIProviderError("AI provider returned an invalid response")
+
     async def stream_insight(self, context: dict) -> AsyncIterator[str]:
         body = {
             "model": self.model,

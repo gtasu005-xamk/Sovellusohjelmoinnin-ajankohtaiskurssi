@@ -402,6 +402,17 @@ export type InsightRequest = {
     period: string;
     focus?: string;
     refresh: boolean;
+    model?: string;
+}
+
+export type ModelList = {
+    provider: string;
+    default_model: string | null;
+    models: string[];
+}
+
+export function listAiModels(): Promise<ModelList> {
+    return apiFetch<ModelList>("/ai/models");
 }
 
 export type Insight = {

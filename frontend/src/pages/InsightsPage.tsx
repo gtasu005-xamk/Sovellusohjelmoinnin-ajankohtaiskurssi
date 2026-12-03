@@ -1,8 +1,10 @@
 import {useState, type FormEvent} from "react";
+import {Link} from "react-router-dom";
 import {useMutation} from "@tanstack/react-query";
 import {ApiError, createInsight, failureMessage, streamInsight, type InsightRequest} from "../api/client.ts";
 import {ErrorBanner} from "../components/StatusMessage.tsx";
 import InsightResult from "../components/InsightResult.tsx";
+import {getAiModel} from "../settings/aiModel.ts";
 
 function insightErrorMessage(error: Error): string {
     const detail = failureMessage(error);
@@ -21,6 +23,7 @@ function InsightsPage() {
     const [refresh, setRefresh] = useState(false);
     const [streaming, setStreaming] = useState(false);
     const [streamText, setStreamText] = useState("");
+    const model = getAiModel();
 
     const insight = useMutation({
         mutationFn: (body: InsightRequest) => {
@@ -38,6 +41,7 @@ function InsightsPage() {
             period: period,
             focus: focus.trim() === "" ? undefined : focus.trim(),
             refresh: refresh,
+            model: model ?? undefined,
         });
     }
 
@@ -45,6 +49,7 @@ function InsightsPage() {
         <div>
             <h1>AI-Coach</h1>
             <p>Valmennus sessioistasi, tavoitteistasi ja tilastoistasi valitulta jaksolta.</p>
+            <p>Malli: {model ?? "oletus"} (<Link to="/settings">vaihda</Link>)</p>
 
             <form onSubmit={handleSubmit}>
                 <fieldset disabled={insight.isPending}>

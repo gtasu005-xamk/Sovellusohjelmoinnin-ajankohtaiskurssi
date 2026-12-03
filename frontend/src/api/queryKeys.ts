@@ -29,4 +29,5 @@ export const queryKeys = {
     statsSummary: (from: string, to: string) => ["stats", "summary", from, to],
     goalProgress: ["stats", "goals"],
     compare: (from: string, to: string) => ["stats", "compare", from, to],
+    aiModels: ["ai", "models"],
 };
