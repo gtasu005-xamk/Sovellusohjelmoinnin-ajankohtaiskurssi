@@ -48,16 +48,16 @@ Skip stretch tickets you did not do. Stretch: Status, PR, and Used AI? for each 
 
 ### S5-03 — Ollama provider (Must)
 
-- **Status:**
-- **PR / commit:**
+- **Status:** Done 
+- **PR / commit:** S5-03: Ollama provider
 - **Demonstration:**
   1. **Do this:** With Ollama up, run a successful generate/chat via your provider (small script, temporary call, or later `POST /ai/insights`).
   2. **Capture:** Screenshot of a successful response (terminal or `/docs`).
   3. **Must show:** Local Ollama returned a model response through your code path.
   4. **Must not show:** Full prompts that dump another user’s data; crop or redact long histories. No API keys (none required for local Ollama).
   5. **Save as:** `docs/reports/images/sprint-05/s5-03-ollama-provider.png`
-  6. **Caption (1–2 sentences):**
-- **Used AI?** Yes / No
+  6. **Caption (1–2 sentences):** OllamaProvider kutsuu paikallista qwen3.5:4b-mallia /api/generate-endpointin kautta ja palauttaa suomenkielisen yhteenvedon annetuista testitilastoista.
+- **Used AI?** Yes 
 
 ### S5-04 — Cloud provider stub (Must)
 

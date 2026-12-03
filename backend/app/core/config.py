@@ -19,6 +19,8 @@ class Settings(BaseSettings):
     SQLADMIN_SECRET_KEY: str = "vaihdaminut"
     SECRET_KEY: str
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
+    OLLAMA_BASE_URL: str = "http://localhost:11434"
+    OLLAMA_MODEL: str = ""
 
     @property
     def cors_origins_list(self) -> list[str]:
