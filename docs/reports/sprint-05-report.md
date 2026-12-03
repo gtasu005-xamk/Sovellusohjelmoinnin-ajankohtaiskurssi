@@ -29,16 +29,16 @@ Skip stretch tickets you did not do. Stretch: Status, PR, and Used AI? for each 
 
 ### S5-01 — Install Ollama locally (Must)
 
-- **Status:** Done / deferred (why):
-- **PR / commit:**
+- **Status:** Done 
+- **PR / commit:** S5-01: Install Ollama locally
 - **Demonstration:**
   1. **Do this:** On the host, run `ollama --version` and/or call the local tags/API (for example `http://localhost:11434`). Confirm a model is available if you already pulled one (`ollama list`).
   2. **Capture:** Terminal or browser screenshot of version/tags responding.
   3. **Must show:** Ollama installed and reachable (version and/or API/tags). You do **not** need the full model download progress bar.
   4. **Must not show:** Unrelated secrets; crop huge download logs if they clutter the proof.
   5. **Save as:** `docs/reports/images/sprint-05/s5-01-ollama.png`
-  6. **Caption (1–2 sentences):**
-- **Used AI?** Yes / No
+  6. **Caption (1–2 sentences):** Ollama versio, asennettu malli, sekä smoke-test curl
+- **Used AI?** No
 
 ### S5-02 — AIProvider protocol (Must)
 
