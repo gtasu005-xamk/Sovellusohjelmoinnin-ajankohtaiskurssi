@@ -147,16 +147,16 @@ Fill this block only if you did the cache stretch (otherwise skip).
 
 ### S5-12 — Insights page (Must)
 
-- **Status:**
-- **PR / commit:**
+- **Status:** Done
+- **PR / commit:** S5-12: Insights page
 - **Demonstration:**
   1. **Do this:** While logged out, confirm Insights is gated. Log in and open the Insights page.
   2. **Capture:** Screenshot of the auth-gated Insights page for the logged-in user.
   3. **Must show:** Insights route available only when authenticated.
   4. **Must not show:** Tokens.
   5. **Save as:** `docs/reports/images/sprint-05/s5-12-insights-page.png`
-  6. **Caption (1–2 sentences):**
-- **Used AI?** Yes / No
+  6. **Caption (1–2 sentences):**AI-Coach-sivu (/insights) on kirjautumisen takana; uloskirjautuneena osoite ohjaa /login-sivulle. Sivulla valitaan jakso ja valinnainen painotus, lomake lukittuu pyynnön ajaksi.
+- **Used AI?** No
 
 ### S5-13 — Render structured insight (Must)
 

@@ -392,3 +392,24 @@ export function getStatsSummary(from: string, to: string): Promise<StatsSummary>
     params.set("to", to);
     return apiFetch<StatsSummary>(`/stats/summary?${params.toString()}`);
 }
+
+
+export type InsightRequest = {
+    period: string;
+    focus?: string;
+    refresh: boolean;
+}
+
+export type Insight = {
+    period: string;
+    summary: string;
+    strengths: string[];
+    recommendations: string[];
+    caveats: string[];
+    cached: boolean;
+    generated_at: string | null;
+}
+
+export function createInsight(body: InsightRequest): Promise<Insight> {
+    return apiFetch<Insight>("/ai/insights", "POST", body);
+}
