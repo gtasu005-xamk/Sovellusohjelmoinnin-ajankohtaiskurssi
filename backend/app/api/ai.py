@@ -30,9 +30,11 @@ async def create_insights(
     """AI-valmennus kirjautuneen käyttäjän kuluvalta viikolta tai kuukaudelta.
     focus (valinnainen) = mitä korostetaan, esim. "running" tai "recovery".
     Provider valitaan AI_PROVIDER-asetuksesta (oletus ollama). Vastaus voi kestää kymmeniä sekunteja.
-    Jos Ollama ei ole päällä tai ei vastaa ajoissa (OLLAMA_TIMEOUT_SECONDS) -> 503, muu AI-virhe -> 502."""
+    Jos Ollama ei ole päällä tai ei vastaa ajoissa (OLLAMA_TIMEOUT_SECONDS) -> 503, muu AI-virhe -> 502.
+    Sama jakso + focus uudelleen -> palautetaan tallennettu vastaus (cached=true).
+    refresh=true -> kutsutaan mallia uudelleen ja korvataan tallennettu."""
     try:
-        return await generate_insights(db, current_user, provider, data.period, data.focus)
+        return await generate_insights(db, current_user, provider, data.period, data.focus, data.refresh)
     except AIUnavailableError as e:
         raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail=str(e))
     except ProviderNotConfiguredError as e:

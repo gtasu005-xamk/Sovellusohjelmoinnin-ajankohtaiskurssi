@@ -1,13 +1,50 @@
+from datetime import datetime, timezone
+
 from sqlalchemy.orm import Session
 
+from app.models.ai_insight import AiInsight
 from app.models.user import User
+from app.repositories import ai_insight as ai_insight_repo
 from app.services.ai.base import AIProvider
 from app.services.ai.context import load_context
+from app.services.analytics import goal_period_range
+
+## Välimuisti: sama käyttäjä + jakso (alku/loppu) + PROMPT_VERSION + focus -> palautetaan tallennettu insight.
+## refresh=True tai uusi jakso -> kutsutaan mallia ja korvataan tallennettu.
+## Nosta PROMPT_VERSION kun prompti muuttuu, niin vanhoja vastauksia ei käytetä.
+## Virheitä ei tallenneta, vain onnistuneet vastaukset.
+PROMPT_VERSION = "1"
 
 
-async def generate_insights(db: Session, user: User, provider: AIProvider, period: str, focus: str | None = None) -> dict:
-    context = load_context(db, user, period)
+async def generate_insights(db: Session, user: User, provider: AIProvider, period: str,
+                            focus: str | None = None, refresh: bool = False) -> dict:
+    today = datetime.now(timezone.utc).date()
+    start, end = goal_period_range(period, today)
+    focus_key = focus or ""
+
+    cached = ai_insight_repo.get_for_key(db, user.id, start, end, PROMPT_VERSION, focus_key)
+    if cached is not None and not refresh:
+        return {"period": period, **cached.content_json, "cached": True, "generated_at": cached.created_at}
+
+    context = load_context(db, user, period, today)
     if focus:
         context["focus"] = focus
     insight = await provider.generate_insight(context)
-    return {"period": period, **insight}
+
+    if cached is None:
+        cached = AiInsight(
+            user_id=user.id,
+            period=period,
+            period_start=start,
+            period_end=end,
+            prompt_version=PROMPT_VERSION,
+            focus=focus_key,
+            content_json=dict(insight),
+        )
+        ai_insight_repo.add(db, cached)
+    else:
+        cached.content_json = dict(insight)
+        cached.created_at = datetime.now(timezone.utc)
+    db.commit()
+
+    return {"period": period, **insight, "cached": False, "generated_at": cached.created_at}

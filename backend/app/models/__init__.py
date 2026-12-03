@@ -7,6 +7,7 @@ from app.models.workout_session_item import WorkoutSessionItem
 from app.models.workout_session_measurement import WorkoutSessionMeasurement
 from app.models.goal import Goal
 from app.models.workout_plan import WorkoutPlan
+from app.models.ai_insight import AiInsight
 
 
-__all__ = ["User", "ActivityType", "ActivityTypeUnitType", "UnitType", "WorkoutSession", "WorkoutSessionItem", "WorkoutSessionMeasurement", "Goal", "WorkoutPlan"]
+__all__ = ["User", "ActivityType", "ActivityTypeUnitType", "UnitType", "WorkoutSession", "WorkoutSessionItem", "WorkoutSessionMeasurement", "Goal", "WorkoutPlan", "AiInsight"]
