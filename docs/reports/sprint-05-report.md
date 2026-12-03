@@ -93,16 +93,16 @@ Skip stretch tickets you did not do. Stretch: Status, PR, and Used AI? for each 
 
 ### S5-08 — AI insights endpoint (Must)
 
-- **Status:**
-- **PR / commit:**
+- **Status:** Done 
+- **PR / commit:** S5-08: AI insights endpoint
 - **Demonstration:**
   1. **Do this:** With Ollama up and session history for the logged-in user, call `POST /ai/insights` in `/docs`.
   2. **Capture:** Screenshot of a successful response in `/docs`.
   3. **Must show:** Authenticated success path for `/ai/insights` with Ollama available.
   4. **Must not show:** Full JWT; crop Authorize. Prefer not to paste huge raw prompts.
   5. **Save as:** `docs/reports/images/sprint-05/s5-08-insights-api.png`
-  6. **Caption (1–2 sentences):**
-- **Used AI?** Yes / No
+  6. **Caption (1–2 sentences):** POST /ai/insights kirjautuneena.
+- **Used AI?** No
 
 ### S5-09 — Structured response parsing (Must)
 

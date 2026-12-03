@@ -10,10 +10,14 @@ from app.services.ai.base import Insight
 
 
 def build_prompt(context: dict) -> str:
+    focus = ""
+    if context.get("focus"):
+        focus = f"Painota erityisesti aihetta: {context['focus']}.\n"
     return (
         "Olet treenivalmentaja. Alla on käyttäjän treenitilastot JSON-muodossa.\n"
         "Kirjoita suomeksi lyhyt yhteenveto, mikä meni hyvin, suosituksia seuraavalle jaksolle "
-        "ja rajoitukset (esim. jos dataa on vähän). Käytä vain annettuja lukuja.\n\n"
+        "ja rajoitukset (esim. jos dataa on vähän). Käytä vain annettuja lukuja.\n"
+        f"{focus}\n"
         f"Tilastot:\n{json.dumps(context, ensure_ascii=False, default=str)}"
     )
 
