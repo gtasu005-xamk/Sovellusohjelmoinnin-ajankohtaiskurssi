@@ -3,7 +3,7 @@ import json
 import httpx
 
 from app.core.config import settings
-from app.services.ai.base import Insight
+from app.services.ai.base import AIProviderError, AIUnavailableError, Insight
 
 ## Käytetään Ollaman /api/generate-endpointia (yksi prompt sisään, yksi vastaus ulos).
 ## stream=False -> koko vastaus tulee kerralla, think=False -> ei mallin "ajatteluosaa" vastaukseen,
@@ -66,9 +66,11 @@ def parse_insight(text: str) -> Insight:
 
 
 class OllamaProvider:
-    def __init__(self, base_url: str = settings.OLLAMA_BASE_URL, model: str = settings.OLLAMA_MODEL):
+    def __init__(self, base_url: str = settings.OLLAMA_BASE_URL, model: str = settings.OLLAMA_MODEL,
+                 timeout: float = settings.OLLAMA_TIMEOUT_SECONDS):
         self.base_url = base_url
         self.model = model
+        self.timeout = timeout
 
     async def generate_insight(self, context: dict) -> Insight:
         body = {
@@ -78,8 +80,18 @@ class OllamaProvider:
             "think": False,
             "format": "json",
         }
-        async with httpx.AsyncClient(timeout=120) as client:
-            response = await client.post(f"{self.base_url}/api/generate", json=body)
-            response.raise_for_status()
+        try:
+            async with httpx.AsyncClient(timeout=httpx.Timeout(self.timeout, connect=5)) as client:
+                response = await client.post(f"{self.base_url}/api/generate", json=body)
+                response.raise_for_status()
+            text = response.json()["response"]
+        except httpx.TimeoutException:
+            raise AIUnavailableError(f"AI did not answer within {self.timeout:g} seconds")
+        except httpx.HTTPStatusError as e:
+            raise AIProviderError(f"AI provider returned an error ({e.response.status_code})")
+        except httpx.RequestError:
+            raise AIUnavailableError("AI service is not reachable, is Ollama running?")
+        except (ValueError, KeyError):
+            raise AIProviderError("AI provider returned an invalid response")
 
-        return parse_insight(response.json()["response"])
+        return parse_insight(text)

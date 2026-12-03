@@ -119,16 +119,16 @@ Skip stretch tickets you did not do. Stretch: Status, PR, and Used AI? for each 
 
 ### S5-10 — Timeouts and soft failure (Must)
 
-- **Status:**
-- **PR / commit:**
+- **Status:** Done
+- **PR / commit:** S5-10: Timeouts and soft failure
 - **Demonstration:**
   1. **Do this:** Stop Ollama (or force a timeout). Call Insights (`/docs` or UI) and confirm a clear error. Then open Sessions and/or Progress and confirm they still load.
   2. **Capture:** Screenshot of the Insights error **and** Sessions or Progress still working.
   3. **Must show:** Soft failure on Insights; rest of the app remains usable.
   4. **Must not show:** Tokens or raw stack traces with secrets.
   5. **Save as:** `docs/reports/images/sprint-05/s5-10-soft-fail.png`
-  6. **Caption (1–2 sentences):**
-- **Used AI?** Yes / No
+  6. **Caption (1–2 sentences):** Ollama suljettu -> POST /ai/insights palauttaa 503 ja selkeän viestin. Edistyminen-sivu toimii samaan aikaan normaalisti.
+- **Used AI?** Yes
 
 ### S5-11 — Optional AiInsight cache (Stretch)
 

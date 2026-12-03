@@ -23,6 +23,7 @@ class Settings(BaseSettings):
     AI_PROVIDER: Literal["ollama", "cloud"] = "ollama"
     OLLAMA_BASE_URL: str = "http://localhost:11434"
     OLLAMA_MODEL: str = ""
+    OLLAMA_TIMEOUT_SECONDS: float = 120
 
     @property
     def cors_origins_list(self) -> list[str]:

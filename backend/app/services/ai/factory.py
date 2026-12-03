@@ -6,7 +6,7 @@ from app.services.ai.ollama import OllamaProvider
 
 def create_provider(name: str) -> AIProvider:
     if name == "ollama":
-        return OllamaProvider(settings.OLLAMA_BASE_URL, settings.OLLAMA_MODEL)
+        return OllamaProvider(settings.OLLAMA_BASE_URL, settings.OLLAMA_MODEL, settings.OLLAMA_TIMEOUT_SECONDS)
     if name == "cloud":
         return CloudProvider()
     raise ValueError(f"Unknown AI_PROVIDER '{name}', use 'ollama' or 'cloud'")

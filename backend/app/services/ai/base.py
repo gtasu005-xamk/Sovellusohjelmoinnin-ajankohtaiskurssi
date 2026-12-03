@@ -1,5 +1,14 @@
 from typing import Protocol, TypedDict
 
+
+class AIUnavailableError(Exception):
+    pass
+
+
+class AIProviderError(Exception):
+    pass
+
+
 class Insight(TypedDict):
     """Providerin palauttama insight.
     summary: lyhyt yhteenveto treenijaksosta
