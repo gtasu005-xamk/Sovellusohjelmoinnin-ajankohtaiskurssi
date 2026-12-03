@@ -61,9 +61,9 @@ Skip stretch tickets you did not do. Stretch: Status, PR, and Used AI? for each 
 
 ### S5-04 — Cloud provider stub (Must)
 
-- **Status:**
-- **PR / commit:**
-- **Used AI?** Yes / No
+- **Status:** Done 
+- **PR / commit:** S5-04: Cloud provider stub
+- **Used AI?** No
 
 ### S5-05 — Provider factory and env (Must)
 
