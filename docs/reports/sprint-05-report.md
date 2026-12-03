@@ -73,16 +73,17 @@ Skip stretch tickets you did not do. Stretch: Status, PR, and Used AI? for each 
 
 ### S5-06 — Optional Ollama Compose profile (Should)
 
-- **Status:**
-- **PR / commit:**
+- **Status:** Done
+- **PR / commit:** S5-06:  Optional Ollama Compose profile
 - **Demonstration:**
   1. **Do this:** If you implemented the profile, start Compose with the `ollama` profile and show the service running. If you **skipped** this Should ticket, write `Skipped` in the caption and omit the image.
   2. **Capture:** `docker compose ps` (or equivalent) showing the ollama service—or note skipped.
   3. **Must show:** Profile running **or** an explicit skip note.
   4. **Must not show:** Secrets in Compose env output.
   5. **Save as:** `docs/reports/images/sprint-05/s5-06-compose-ollama.png` (omit if skipped)
-  6. **Caption (1–2 sentences):**
-- **Used AI?** Yes / No
+  6. **Caption (1–2 sentences):** docker compose --profile ollama käynnistää Ollaman omana konttinaan, ja API-kontti tavoittaa sen osoitteesta http://ollama:11434.
+
+- **Used AI?** Yes
 
 ### S5-07 — Context builder (Must)
 

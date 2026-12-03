@@ -27,7 +27,7 @@ services:
     
     environment:
       - DATABASE_URL=postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
-      - OLLAMA_BASE_URL=http://host.docker.internal:11434
+      - OLLAMA_BASE_URL=${COMPOSE_OLLAMA_BASE_URL:-http://host.docker.internal:11434}
     #HOST:CONTAINER
     ports:
       - "8000:8000"
@@ -50,5 +50,15 @@ services:
     depends_on:
       - api
 
+  # Valinnainen: käynnistyy vain komennolla docker compose --profile ollama up
+  ollama:
+    image: ollama/ollama
+    profiles: ["ollama"]
+    ports:
+      - "11435:11434"
+    volumes:
+      - ollama_models:/root/.ollama
+
 volumes:
   pgdata:
+  ollama_models:

@@ -30,6 +30,13 @@ Käynnistä sovellus projektin juuresta:
 docker compose up --build
 - komento käynnistää PostgreSQL-tietokannan, FastAPI-backendin ja Vite-frontendin.
 
+Ollama (AI insights)
+- Ensisijainen tapa: Ollama asennettuna omalle koneelle. API-kontti löytää sen osoitteesta http://host.docker.internal:11434.
+- Valinnainen: Ollama Dockerissa. Lisää .env:iin COMPOSE_OLLAMA_BASE_URL=http://ollama:11434 ja käynnistä:
+docker compose --profile ollama up -d --build
+docker compose exec ollama ollama pull qwen3.5:4b
+- Ilman --profile ollama -lippua Ollama-konttia ei käynnistetä eikä sen imagea ladata.
+
 Palvelut:
 frontend        =       http://localhost:5173
 API             =       http://localhost:8000
