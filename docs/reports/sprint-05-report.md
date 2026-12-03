@@ -67,9 +67,9 @@ Skip stretch tickets you did not do. Stretch: Status, PR, and Used AI? for each 
 
 ### S5-05 — Provider factory and env (Must)
 
-- **Status:**
-- **PR / commit:**
-- **Used AI?** Yes / No
+- **Status:** Done 
+- **PR / commit:** S5-05: Provider factory and env
+- **Used AI?** No
 
 ### S5-06 — Optional Ollama Compose profile (Should)
 
