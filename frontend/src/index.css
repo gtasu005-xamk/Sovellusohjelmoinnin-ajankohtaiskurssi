@@ -229,6 +229,15 @@ header {
   }
 }
 
+.insight-stream {
+  text-align: left;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 8px 12px;
+  border: 1px dashed var(--border);
+  border-radius: 4px;
+}
+
 .insight-caveats {
   padding: 8px 12px;
   border: 1px solid #f59e0b;

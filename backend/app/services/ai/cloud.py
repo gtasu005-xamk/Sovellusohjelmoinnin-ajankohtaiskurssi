@@ -1,3 +1,5 @@
+from typing import AsyncIterator
+
 from app.services.ai.base import Insight
 
 
@@ -18,3 +20,7 @@ class CloudProvider:
 
     async def generate_insight(self, context: dict) -> Insight:
         raise ProviderNotConfiguredError("Cloud AI provider is not configured")
+
+    async def stream_insight(self, context: dict) -> AsyncIterator[str]:
+        raise ProviderNotConfiguredError("Cloud AI provider is not configured")
+        yield ""

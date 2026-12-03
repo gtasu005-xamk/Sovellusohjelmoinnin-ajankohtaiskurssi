@@ -52,17 +52,21 @@ export function apiPost(path: string, body: unknown): Promise<Response> {
     return request("POST", path, body);
 }
 
+async function errorFromResponse(response: Response): Promise<ApiError> {
+    const data = await response.json().catch(() => null);
+    let detail = response.statusText;
+    if (typeof data?.detail === "string") {
+        detail = data.detail;
+    } else if (Array.isArray(data?.detail) && data.detail.length > 0) {
+        detail = data.detail[0].msg;
+    }
+    return new ApiError(response.status, `${response.status}: ${detail}`);
+}
+
 export async function apiFetch<T>(path: string, method = "GET", body?: unknown): Promise<T> {
     const response = await request(method, path, body);
     if (!response.ok) {
-        const data = await response.json().catch(() => null);
-        let detail = response.statusText;
-        if (typeof data?.detail === "string") {
-            detail = data.detail;
-        } else if (Array.isArray(data?.detail) && data.detail.length > 0) {
-            detail = data.detail[0].msg;
-        }
-        throw new ApiError(response.status, `${response.status}: ${detail}`);
+        throw await errorFromResponse(response);
     }
     if (response.status === 204) {
         return undefined as T;
@@ -412,4 +416,54 @@ export type Insight = {
 
 export function createInsight(body: InsightRequest): Promise<Insight> {
     return apiFetch<Insight>("/ai/insights", "POST", body);
+}
+
+export async function streamInsight(body: InsightRequest, onToken: (text: string) => void): Promise<Insight> {
+    const response = await request("POST", "/ai/insights/stream", body);
+    if (!response.ok || !response.body) {
+        throw await errorFromResponse(response);
+    }
+
+    const reader = response.body.getReader();
+    const decoder = new TextDecoder();
+    let buffer = "";
+    let result: Insight | null = null;
+
+    while (true) {
+        const {done, value} = await reader.read();
+        if (done) {
+            break;
+        }
+        buffer += decoder.decode(value, {stream: true});
+        const blocks = buffer.split("\n\n");
+        buffer = blocks.pop() ?? "";
+
+        for (const block of blocks) {
+            let event = "";
+            let data = "";
+            for (const line of block.split("\n")) {
+                if (line.startsWith("event: ")) {
+                    event = line.slice(7);
+                } else if (line.startsWith("data: ")) {
+                    data += line.slice(6);
+                }
+            }
+            if (data === "") {
+                continue;
+            }
+            const payload = JSON.parse(data);
+            if (event === "token") {
+                onToken(payload.text);
+            } else if (event === "error") {
+                throw new ApiError(payload.status, `${payload.status}: ${payload.detail}`);
+            } else if (event === "done") {
+                result = payload;
+            }
+        }
+    }
+
+    if (result === null) {
+        throw new ApiError(502, "502: Stream ended without a result");
+    }
+    return result;
 }

@@ -1,4 +1,4 @@
-from typing import Protocol, TypedDict
+from typing import AsyncIterator, Protocol, TypedDict
 
 
 class AIUnavailableError(Exception):
@@ -30,4 +30,9 @@ class AIProvider(Protocol):
     async def generate_insight(self, context: dict) -> Insight:
         """context = käyttäjän tilastot dictinä (esim. /stats/summary).
         Palauttaa Insight-dictin."""
+        ...
+
+    def stream_insight(self, context: dict) -> AsyncIterator[str]:
+        """Sama kuin generate_insight, mutta antaa mallin tekstin paloina sitä mukaa kun se syntyy.
+        Kutsuja kokoaa palat ja jäsentää lopuksi Insightiksi."""
         ...

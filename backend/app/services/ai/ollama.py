@@ -1,4 +1,5 @@
 import json
+from typing import AsyncIterator
 
 import httpx
 
@@ -95,3 +96,33 @@ class OllamaProvider:
             raise AIProviderError("AI provider returned an invalid response")
 
         return parse_insight(text)
+
+    async def stream_insight(self, context: dict) -> AsyncIterator[str]:
+        body = {
+            "model": self.model,
+            "prompt": build_prompt(context),
+            "stream": True,
+            "think": False,
+            "format": "json",
+        }
+        try:
+            async with httpx.AsyncClient(timeout=httpx.Timeout(self.timeout, connect=5)) as client:
+                async with client.stream("POST", f"{self.base_url}/api/generate", json=body) as response:
+                    if response.status_code >= 400:
+                        raise AIProviderError(f"AI provider returned an error ({response.status_code})")
+                    async for line in response.aiter_lines():
+                        if not line:
+                            continue
+                        data = json.loads(line)
+                        if data.get("error"):
+                            raise AIProviderError("AI provider returned an error")
+                        if data.get("response"):
+                            yield data["response"]
+                        if data.get("done"):
+                            break
+        except httpx.TimeoutException:
+            raise AIUnavailableError(f"AI did not answer within {self.timeout:g} seconds")
+        except httpx.RequestError:
+            raise AIUnavailableError("AI service is not reachable, is Ollama running?")
+        except ValueError:
+            raise AIProviderError("AI provider returned an invalid response")

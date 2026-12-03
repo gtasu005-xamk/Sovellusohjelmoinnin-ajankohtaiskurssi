@@ -1,6 +1,6 @@
 import {useState, type FormEvent} from "react";
 import {useMutation} from "@tanstack/react-query";
-import {ApiError, createInsight, failureMessage} from "../api/client.ts";
+import {ApiError, createInsight, failureMessage, streamInsight, type InsightRequest} from "../api/client.ts";
 import {ErrorBanner} from "../components/StatusMessage.tsx";
 import InsightResult from "../components/InsightResult.tsx";
 
@@ -19,8 +19,18 @@ function InsightsPage() {
     const [period, setPeriod] = useState("week");
     const [focus, setFocus] = useState("");
     const [refresh, setRefresh] = useState(false);
+    const [streaming, setStreaming] = useState(false);
+    const [streamText, setStreamText] = useState("");
 
-    const insight = useMutation({mutationFn: createInsight});
+    const insight = useMutation({
+        mutationFn: (body: InsightRequest) => {
+            if (!streaming) {
+                return createInsight(body);
+            }
+            setStreamText("");
+            return streamInsight(body, (text) => setStreamText((previous) => previous + text));
+        },
+    });
 
     function handleSubmit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
@@ -54,6 +64,10 @@ function InsightsPage() {
                         <input type="checkbox" checked={refresh} onChange={(e) => setRefresh(e.target.checked)} />
                         Hae uusi (älä käytä tallennettua)
                     </label>
+                    <label>
+                        <input type="checkbox" checked={streaming} onChange={(e) => setStreaming(e.target.checked)} />
+                        Näytä vastaus sitä mukaa kun se syntyy
+                    </label>
                     <button type="submit">{insight.isPending ? "Luodaan..." : "Luo valmennus"}</button>
                 </fieldset>
             </form>
@@ -64,6 +78,7 @@ function InsightsPage() {
                     Malli miettii, tämä voi kestää noin minuutin.
                 </div>
             )}
+            {insight.isPending && streamText && <pre className="insight-stream">{streamText}</pre>}
             {insight.isError && <ErrorBanner message={insightErrorMessage(insight.error)} />}
             {insight.data && <InsightResult insight={insight.data} />}
         </div>

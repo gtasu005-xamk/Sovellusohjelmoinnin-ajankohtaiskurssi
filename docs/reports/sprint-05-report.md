@@ -216,16 +216,16 @@ For each stretch below that you completed: Status, PR / commit, Used AI? Add Dem
 
 #### S5-S1 — SSE streaming (if done)
 
-- **Status:**
-- **PR / commit:**
+- **Status:** Done 
+- **PR / commit:** S5-S1: SSE streaming
 - **Demonstration:**
   1. **Do this:** Show streaming Insights UI updating as tokens arrive (or equivalent SSE demo).
   2. **Capture:** Screenshot or short sequence of streaming output.
   3. **Must show:** Streaming behavior distinct from a single final payload.
   4. **Must not show:** Tokens (JWT) or huge unredacted prompts.
   5. **Save as:** `docs/reports/images/sprint-05/s5-s1-streaming.png`
-  6. **Caption (1–2 sentences):**
-- **Used AI?** Yes / No
+  6. **Caption (1–2 sentences):** Streaming-valinnalla mallin teksti näkyy sivulla sitä mukaa kun se syntyy
+- **Used AI?** Yes
 
 #### S5-S2 — Model picker (if done)
 
