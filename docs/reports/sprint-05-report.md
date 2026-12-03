@@ -186,16 +186,16 @@ Fill this block only if you did the cache stretch (otherwise skip).
 
 ### S5-15 — Ollama setup docs (Must)
 
-- **Status:**
-- **PR / commit:**
+- **Status:** Done
+- **PR / commit:** S5-15: Ollama setup docs
 - **Demonstration:**
   1. **Do this:** Open the classmate-facing docs for installing Ollama, pulling a model, and setting URLs/env (`AI_PROVIDER`, Ollama base URL).
   2. **Capture:** Screenshot of that documentation section.
   3. **Must show:** Steps a classmate can follow without reading your source (`ollama pull`, ports/URLs).
   4. **Must not show:** Paid API keys (none should be required).
   5. **Save as:** `docs/reports/images/sprint-05/s5-15-ollama-docs.png`
-  6. **Caption (1–2 sentences):**
-- **Used AI?** Yes / No
+  6. **Caption (1–2 sentences):** docs/ollama.md: Ollaman asennus, ollama pull qwen3.5:4b, ympäristömuuttujat sekä host- ja Docker-osoitteet. 
+- **Used AI?** Yes
 
 ### S5-16 — Dashboard CTA to Insights (Should)
 
