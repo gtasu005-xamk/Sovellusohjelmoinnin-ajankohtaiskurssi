@@ -1,37 +1,9 @@
-import uuid
-from fastapi.testclient import TestClient
-from sqlalchemy import create_engine
-from sqlalchemy.orm import sessionmaker
-from sqlalchemy.pool import StaticPool
-from app import models  # noqa: F401  rekisteröi taulut Base.metadataan
-from app.db.base import Base
-from app.db.session import get_db
-from app.main import app
-
-# SQLite-muistikanta testejä varten, StaticPool pitää saman yhteyden koko ajon ajan
-engine = create_engine("sqlite://", connect_args={"check_same_thread": False}, poolclass=StaticPool)
-TestingSessionLocal = sessionmaker(bind=engine, autoflush=False, autocommit=False)
-Base.metadata.create_all(bind=engine)
-
-
-def override_get_db():
-    db = TestingSessionLocal()
-    try:
-        yield db
-    finally:
-        db.close()
-
-
-app.dependency_overrides[get_db] = override_get_db
-client = TestClient(app)
-
-
-def test_me_without_token_returns_401():
+def test_me_without_token_returns_401(client):
     assert client.get("/auth/me").status_code == 401
 
 
-def test_register_login_me():
-    email = f"test-{uuid.uuid4().hex[:8]}@example.com"
+def test_register_login_me(client):
+    email = "test-user@example.com"
     password = "Demo1234"
 
     response = client.post(
@@ -47,3 +19,9 @@ def test_register_login_me():
     response = client.get("/auth/me", headers={"Authorization": f"Bearer {token}"})
     assert response.status_code == 200
     assert response.json()["email"] == email
+
+
+def test_auth_headers_fixture(client, user_a, auth_headers):
+    response = client.get("/auth/me", headers=auth_headers)
+    assert response.status_code == 200
+    assert response.json()["email"] == user_a["email"]

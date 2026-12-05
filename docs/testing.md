@@ -1,0 +1,41 @@
+# Testit
+
+Backendin testit ajetaan pytestillä `backend`-kansiosta:
+
+```
+cd backend
+.venv\Scripts\python -m pytest
+```
+
+Pelkkä testien listaus (ei aja niitä):
+
+```
+.venv\Scripts\python -m pytest --collect-only -q
+```
+
+## Testikanta: SQLite muistissa
+
+Testit käyttävät SQLite-muistikantaa (`sqlite://`), eivät Postgresia.
+
+- Ei tarvitse Dockeria eikä `.env`:iä, ja testit eivät voi koskea omaan Docker-volumeen tallennettuun dataan.
+- `get_db` korvataan testeissä (`app.dependency_overrides`), joten API käyttää testikantaa.
+- Jokaiselle testille luodaan tyhjä kanta: taulut luodaan, aktiviteetit ja yksiköt seedataan, ja testin jälkeen taulut poistetaan. Testit eivät näe toistensa dataa.
+- Huono puoli: SQLite ei ole täysin sama kuin Postgres (esim. aikavyöhykkeet tallentuvat ilman vyöhykettä). Migraatiot testataan erikseen ajamalla `alembic upgrade head` Dockerissa.
+
+## Fixturet (`backend/tests/conftest.py`)
+
+| Fixture | Mitä antaa |
+| ------- | ---------- |
+| `client` | `TestClient` sovellukselle |
+| `db` | SQLAlchemy-sessio testikantaan (suoraan kannan tarkistamiseen) |
+| `create_user` | Funktio, joka rekisteröi ja kirjaa sisään uuden käyttäjän ja palauttaa `{"email", "headers"}` |
+| `user_a`, `user_b` | Kaksi valmista käyttäjää omistajuustesteihin |
+| `auth_headers` | `user_a`:n `Authorization`-header |
+
+Esimerkki:
+
+```python
+def test_my_sessions(client, auth_headers):
+    response = client.get("/sessions", headers=auth_headers)
+    assert response.status_code == 200
+```

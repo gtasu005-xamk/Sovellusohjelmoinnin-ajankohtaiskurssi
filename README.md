@@ -88,3 +88,5 @@ cd backend
 ```
 
 Tilastojen endpointit, putken määritelmä ja testit: [docs/stats.md](docs/stats.md)
+
+Testikanta (SQLite muistissa) ja yhteiset fixturet: [docs/testing.md](docs/testing.md)

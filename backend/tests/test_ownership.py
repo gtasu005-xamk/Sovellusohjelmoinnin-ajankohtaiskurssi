@@ -1,55 +1,7 @@
-import uuid
-
-import pytest
-from fastapi.testclient import TestClient
-from sqlalchemy import create_engine
-from sqlalchemy.orm import sessionmaker
-from sqlalchemy.pool import StaticPool
-
-from app import models  
-from app.db.base import Base
-from app.db.session import get_db
-from app.main import app
-from app.services.seed import seed_catalog
-
-engine = create_engine("sqlite://", connect_args={"check_same_thread": False}, poolclass=StaticPool)
-TestingSessionLocal = sessionmaker(bind=engine, autoflush=False, autocommit=False)
-Base.metadata.create_all(bind=engine)
-
-seed_db = TestingSessionLocal()
-seed_catalog(seed_db)
-seed_db.commit()
-seed_db.close()
-
-
-def override_get_db():
-    db = TestingSessionLocal()
-    try:
-        yield db
-    finally:
-        db.close()
-
-
-@pytest.fixture(autouse=True)
-def use_test_db():
-    app.dependency_overrides[get_db] = override_get_db
-
-
-client = TestClient(app)
-
 OCTOBER = "from=2026-10-01T00:00:00Z&to=2026-10-31T23:59:59Z"
 
 
-def login(name):
-    email = f"{name}-{uuid.uuid4().hex[:8]}@example.com"
-    password = "Demo1234"
-    client.post("/auth/register", json={"email": email, "password": password, "display_name": f"Kayttaja {name}"})
-    response = client.post("/auth/login", json={"email": email, "password": password})
-    token = response.json()["access_token"]
-    return {"Authorization": f"Bearer {token}"}
-
-
-def find_activity(headers, slug):
+def find_activity(client, headers, slug):
     for activity in client.get("/activity-types", headers=headers).json():
         if activity["slug"] == slug:
             return activity
@@ -63,9 +15,8 @@ def find_unit_id(activity, slug):
     return None
 
 
-def create_data_for_a():
-    a = login("a")
-    running = find_activity(a, "running")
+def create_data_for_a(client, a):
+    running = find_activity(client, a, "running")
     duration = find_unit_id(running, "duration_min")
     distance = find_unit_id(running, "distance_km")
 
@@ -84,17 +35,18 @@ def create_data_for_a():
     return a, session["id"], plan["id"], goal["id"]
 
 
-def test_no_token_returns_401():
-    a, session_id, plan_id, goal_id = create_data_for_a()
+def test_no_token_returns_401(client, auth_headers):
+    a, session_id, plan_id, goal_id = create_data_for_a(client, auth_headers)
 
     assert client.get(f"/sessions/{session_id}").status_code == 401
     assert client.get(f"/plans/{plan_id}").status_code == 401
     assert client.get(f"/goals/{goal_id}").status_code == 401
 
 
-def test_b_cannot_use_a_session():
-    a, session_id, plan_id, goal_id = create_data_for_a()
-    b = login("b")
+def test_b_cannot_use_a_session(client, user_a, user_b):
+    a = user_a["headers"]
+    b = user_b["headers"]
+    a, session_id, plan_id, goal_id = create_data_for_a(client, a)
 
     responses = [
         client.get(f"/sessions/{session_id}", headers=b),
@@ -110,9 +62,10 @@ def test_b_cannot_use_a_session():
     assert response.json()["name"] == "A:n juoksu"
 
 
-def test_b_cannot_use_a_plan():
-    a, session_id, plan_id, goal_id = create_data_for_a()
-    b = login("b")
+def test_b_cannot_use_a_plan(client, user_a, user_b):
+    a = user_a["headers"]
+    b = user_b["headers"]
+    a, session_id, plan_id, goal_id = create_data_for_a(client, a)
 
     responses = [
         client.get(f"/plans/{plan_id}", headers=b),
@@ -128,9 +81,10 @@ def test_b_cannot_use_a_plan():
     assert response.json()["name"] == "A:n plan"
 
 
-def test_b_cannot_use_a_goal():
-    a, session_id, plan_id, goal_id = create_data_for_a()
-    b = login("b")
+def test_b_cannot_use_a_goal(client, user_a, user_b):
+    a = user_a["headers"]
+    b = user_b["headers"]
+    a, session_id, plan_id, goal_id = create_data_for_a(client, a)
 
     responses = [
         client.get(f"/goals/{goal_id}", headers=b),
@@ -146,9 +100,10 @@ def test_b_cannot_use_a_goal():
     assert response.json()["active"] is True
 
 
-def test_b_cannot_clone_or_attach_a_session():
-    a, session_id, plan_id, goal_id = create_data_for_a()
-    b = login("b")
+def test_b_cannot_clone_or_attach_a_session(client, user_a, user_b):
+    a = user_a["headers"]
+    b = user_b["headers"]
+    a, session_id, plan_id, goal_id = create_data_for_a(client, a)
     plan_b = client.post("/plans", headers=b, json={"name": "B:n plan"}).json()
 
     response = client.post(f"/sessions/{session_id}/clone", headers=b, json={})
@@ -163,9 +118,10 @@ def test_b_cannot_clone_or_attach_a_session():
     assert response.json()["plan_id"] == plan_id
 
 
-def test_lists_and_calendar_only_show_own_rows():
-    a, session_id, plan_id, goal_id = create_data_for_a()
-    b = login("b")
+def test_lists_and_calendar_only_show_own_rows(client, user_a, user_b):
+    a = user_a["headers"]
+    b = user_b["headers"]
+    a, session_id, plan_id, goal_id = create_data_for_a(client, a)
     client.post("/sessions", headers=b, json={"name": "B:n sessio", "session_at": "2026-10-21T17:00:00Z"})
 
     session_ids = [s["id"] for s in client.get("/sessions", headers=b).json()["items"]]
@@ -189,8 +145,8 @@ def test_lists_and_calendar_only_show_own_rows():
     assert response.json() == []
 
 
-def test_clone_is_isolated_from_source():
-    a, session_id, plan_id, goal_id = create_data_for_a()
+def test_clone_is_isolated_from_source(client, auth_headers):
+    a, session_id, plan_id, goal_id = create_data_for_a(client, auth_headers)
 
     response = client.post(f"/sessions/{session_id}/clone", headers=a, json={"name": "Kopio"})
     assert response.status_code == 201
@@ -203,7 +159,7 @@ def test_clone_is_isolated_from_source():
     assert measurement["planned_value"] == 30
     assert measurement["actual_value"] is None
 
-    running = find_activity(a, "running")
+    running = find_activity(client, a, "running")
     distance = find_unit_id(running, "distance_km")
     client.patch(f"/sessions/{session_id}", headers=a, json={
         "name": "Muokattu",

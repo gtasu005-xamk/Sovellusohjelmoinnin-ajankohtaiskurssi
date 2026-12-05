@@ -29,16 +29,16 @@ Skip stretch tickets you did not do. Stretch: Status, PR, and Used AI? for each 
 
 ### S6-01 — API test harness (Must)
 
-- **Status:** Done / deferred (why):
-- **PR / commit:**
+- **Status:** Done 
+- **PR / commit:** S6-01: API test harness
 - **Demonstration:**
   1. **Do this:** Run the documented command that collects or lists API tests (`pytest --collect-only` or your harness equivalent).
   2. **Capture:** Terminal screenshot of collection (or first successful harness run).
   3. **Must show:** Test harness discovering API tests without requiring a manual UI click.
   4. **Must not show:** Database passwords in the command line.
   5. **Save as:** `docs/reports/images/sprint-06/s6-01-harness.png`
-  6. **Caption (1–2 sentences):**
-- **Used AI?** Yes / No
+  6. **Caption (1–2 sentences):** Pytest löytää API-testit yhteisen conftestin avulla
+- **Used AI?** Yes 
 
 ### S6-02 — Auth API tests (Must)
 
