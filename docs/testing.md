@@ -7,6 +7,12 @@ cd backend
 .venv\Scripts\python -m pytest
 ```
 
+Pelkät auth-testit (rekisteröinti, kirjautuminen, `/auth/me`):
+
+```
+.venv\Scripts\python -m pytest tests/test_auth.py
+```
+
 Pelkkä testien listaus (ei aja niitä):
 
 ```

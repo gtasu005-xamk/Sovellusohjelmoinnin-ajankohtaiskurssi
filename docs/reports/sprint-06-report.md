@@ -42,16 +42,16 @@ Skip stretch tickets you did not do. Stretch: Status, PR, and Used AI? for each 
 
 ### S6-02 — Auth API tests (Must)
 
-- **Status:**
-- **PR / commit:**
+- **Status:** Done
+- **PR / commit:** S6-02: Auth API tests
 - **Demonstration:**
   1. **Do this:** Run documented auth API tests (`pytest` path for register/login/me or equivalent).
   2. **Capture:** Terminal showing those tests passed.
   3. **Must show:** Auth-related tests green.
   4. **Must not show:** Secrets or full JWTs printed by debug logs—rerun with quieter logging if needed.
   5. **Save as:** `docs/reports/images/sprint-06/s6-02-auth-tests.png`
-  6. **Caption (1–2 sentences):**
-- **Used AI?** Yes / No
+  6. **Caption (1–2 sentences):** Auth-testit kattavat rekisteröinnin, tuplarekisteröinnin (409), väärän kirjautumisen (401) ja /auth/me:n tokenin kanssa ja ilman
+- **Used AI?** No
 
 ### S6-03 — Ownership and stats tests (Must)
 
