@@ -42,7 +42,7 @@ cd backend
 .venv\Scripts\python -m pytest tests/test_analytics.py
 ```
 
-Käyttäjärajauksen testit (käyttäjä A ei näe B:n tilastoja) ovat tiedostossa `tests/test_stats_scoping.py`. Kaikki testit saa ajettua komennolla `.venv\Scripts\python -m pytest`.
+Käyttäjärajauksen testit (käyttäjä A ei näe B:n tilastoja) ovat tiedostossa `tests/test_stats.py`. Kaikki testit saa ajettua komennolla `.venv\Scripts\python -m pytest`.
 
 ## Frontendissä
 

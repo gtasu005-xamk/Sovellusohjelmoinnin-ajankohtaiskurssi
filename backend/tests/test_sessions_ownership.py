@@ -172,3 +172,38 @@ def test_clone_is_isolated_from_source(client, auth_headers):
     after = client.get(f"/sessions/{clone['id']}", headers=a).json()
     assert after["name"] == "Kopio"
     assert after["items"] == clone["items"]
+
+
+def test_b_cannot_attach_or_detach_on_a_plan(client, user_a, user_b):
+    a = user_a["headers"]
+    b = user_b["headers"]
+    a, session_id, plan_id, goal_id = create_data_for_a(client, a)
+    session_b = client.post("/sessions", headers=b, json={"name": "B:n sessio"}).json()
+
+    response = client.post(f"/plans/{plan_id}/sessions/{session_b['id']}", headers=b)
+    assert response.status_code == 404
+    assert response.json()["detail"] == "Plan not found"
+
+    response = client.delete(f"/plans/{plan_id}/sessions/{session_id}", headers=b)
+    assert response.status_code == 404
+
+    response = client.get(f"/sessions/{session_id}", headers=a)
+    assert response.json()["plan_id"] == plan_id
+
+
+def test_session_list_date_filter_only_shows_own_rows(client, user_a, user_b):
+    a = user_a["headers"]
+    b = user_b["headers"]
+    client.post("/sessions", headers=a, json={"name": "A lokakuu 1", "session_at": "2026-10-05T17:00:00Z"})
+    client.post("/sessions", headers=a, json={"name": "A lokakuu 2", "session_at": "2026-10-20T17:00:00Z"})
+    client.post("/sessions", headers=a, json={"name": "A marraskuu", "session_at": "2026-11-05T17:00:00Z"})
+    client.post("/sessions", headers=b, json={"name": "B lokakuu", "session_at": "2026-10-06T17:00:00Z"})
+
+    response = client.get(f"/sessions?{OCTOBER}", headers=a)
+    assert response.status_code == 200
+    names = [s["name"] for s in response.json()["items"]]
+    assert sorted(names) == ["A lokakuu 1", "A lokakuu 2"]
+    assert response.json()["total"] == 2
+
+    names_b = [s["name"] for s in client.get(f"/sessions?{OCTOBER}", headers=b).json()["items"]]
+    assert names_b == ["B lokakuu"]

@@ -55,16 +55,16 @@ Skip stretch tickets you did not do. Stretch: Status, PR, and Used AI? for each 
 
 ### S6-03 — Ownership and stats tests (Must)
 
-- **Status:**
-- **PR / commit:**
+- **Status:** Done
+- **PR / commit:** S6-03: Ownership and stats tests
 - **Demonstration:**
   1. **Do this:** Run ownership and stats-scoping tests.
   2. **Capture:** Terminal showing those tests passed.
   3. **Must show:** Cross-user / stats scope tests green.
   4. **Must not show:** Secrets.
   5. **Save as:** `docs/reports/images/sprint-06/s6-03-ownership-stats.png`
-  6. **Caption (1–2 sentences):**
-- **Used AI?** Yes / No
+  6. **Caption (1–2 sentences):** Kahden käyttäjän testit osoittavat, ettei B näe eikä muokkaa A:n sessioita, planeja tai tavoitteita ja että tilastot lasketaan vain omista sessioista.
+- **Used AI?** Yes 
 
 ### S6-04 — Mocked AI tests (Must)
 

@@ -13,6 +13,12 @@ Pelkät auth-testit (rekisteröinti, kirjautuminen, `/auth/me`):
 .venv\Scripts\python -m pytest tests/test_auth.py
 ```
 
+Omistajuus- ja tilastotestit (käyttäjä B ei näe eikä muokkaa A:n dataa, tilastot vain omista sessioista):
+
+```
+.venv\Scripts\python -m pytest tests/test_sessions_ownership.py tests/test_stats.py
+```
+
 Pelkkä testien listaus (ei aja niitä):
 
 ```
