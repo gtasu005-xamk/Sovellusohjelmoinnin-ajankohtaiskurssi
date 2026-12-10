@@ -68,16 +68,16 @@ Skip stretch tickets you did not do. Stretch: Status, PR, and Used AI? for each 
 
 ### S6-04 — Mocked AI tests (Must)
 
-- **Status:**
-- **PR / commit:**
+- **Status:** Done
+- **PR / commit:** S6-04: Mocked AI tests
 - **Demonstration:**
   1. **Do this:** Run mocked `/ai/insights` (or provider) tests **without** live Ollama.
   2. **Capture:** Terminal showing mocked AI tests passed.
   3. **Must show:** Insights tests green with a mock/stub provider (no requirement that Ollama is running).
   4. **Must not show:** Real API keys.
   5. **Save as:** `docs/reports/images/sprint-06/s6-04-mocked-ai.png`
-  6. **Caption (1–2 sentences):**
-- **Used AI?** Yes / No
+  6. **Caption (1–2 sentences):** AI-testit käyttävät feikkiprovideria, joten ne menevät läpi ilman Ollamaa
+- **Used AI?**  No
 
 ### S6-05 — Frontend unit tests (Must)
 

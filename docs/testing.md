@@ -19,6 +19,12 @@ Omistajuus- ja tilastotestit (käyttäjä B ei näe eikä muokkaa A:n dataa, til
 .venv\Scripts\python -m pytest tests/test_sessions_ownership.py tests/test_stats.py
 ```
 
+AI-testit (`/ai/insights` ja stream). Provider korvataan feikillä (`app.dependency_overrides[get_ai_provider]`), joten Ollamaa ei tarvita:
+
+```
+.venv\Scripts\python -m pytest tests/test_ai_insights.py
+```
+
 Pelkkä testien listaus (ei aja niitä):
 
 ```
