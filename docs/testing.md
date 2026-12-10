@@ -31,6 +31,16 @@ Pelkkä testien listaus (ei aja niitä):
 .venv\Scripts\python -m pytest --collect-only -q
 ```
 
+## Frontend (Vitest)
+
+```
+cd frontend
+npm test
+```
+
+Testit ovat `src/**/*.test.ts`-tiedostoissa ja testaavat pelkkiä apufunktioita (token-tallennus, rekisteröinnin validointi, session lomakkeen muunnos). Backendiä ei tarvita, ja `localStorage` korvataan testissä feikillä.
+
+
 ## Testikanta: SQLite muistissa
 
 Testit käyttävät SQLite-muistikantaa (`sqlite://`), eivät Postgresia.

@@ -81,16 +81,16 @@ Skip stretch tickets you did not do. Stretch: Status, PR, and Used AI? for each 
 
 ### S6-05 — Frontend unit tests (Must)
 
-- **Status:**
-- **PR / commit:**
+- **Status:** Done
+- **PR / commit:** S6-05: Frontend unit tests
 - **Demonstration:**
   1. **Do this:** Run Vitest (or your documented frontend unit runner) from `frontend/`.
   2. **Capture:** Terminal showing frontend unit tests passed.
   3. **Must show:** Frontend unit test run green.
   4. **Must not show:** Secrets.
   5. **Save as:** `docs/reports/images/sprint-06/s6-05-vitest.png`
-  6. **Caption (1–2 sentences):**
-- **Used AI?** Yes / No
+  6. **Caption (1–2 sentences):** Vitest testaa frontendin apufunktiot (token-tallennus, rekisteröinnin validointi ja session lomakkeen muunnos) ilman backendia
+- **Used AI?** Yes 
 
 ### S6-06 — Document test commands (Must)
 

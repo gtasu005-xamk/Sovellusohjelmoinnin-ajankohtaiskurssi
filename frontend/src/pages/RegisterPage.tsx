@@ -1,22 +1,9 @@
 import {useState, type FormEvent} from "react";
 import {useNavigate} from "react-router-dom";
 import {apiPost} from "../api/client.ts";
+import {mapValidationErrors, validateRegister, type FieldErrors} from "../auth/validation.ts";
 
 
-type FieldName = "email" | "password" | "display_name";
-type FieldErrors = Partial<Record<FieldName, string>>;
-type ValidationError = {loc: (string | number)[]; msg: string};
-
-function mapValidationErrors(detail: ValidationError[]): FieldErrors {
-    const errors: FieldErrors = {};
-    for (const item of detail) {
-        const field = item.loc[item.loc.length - 1];
-        if (field === "email" || field === "password" || field === "display_name") {
-            errors[field] = item.msg;
-        }
-    }
-    return errors;
-}
 // Onnistuneen rekisteröinnin jälkeen ohjataan /login-sivulle.
 // POST /auth/register palauttaa UserPublic-olion eikä tokenia, joten auto-login ei ole mahdollinen.
 
@@ -33,10 +20,7 @@ function RegisterPage() {
         event.preventDefault();
         setFormError(null);
 
-        const errors: FieldErrors = {};
-        if (!email.trim()) errors.email = "Sähköposti on pakollinen";
-        if (!password) errors.password = "Salasana on pakollinen";
-        if (!displayName.trim()) errors.display_name = "Nimimerkki on pakollinen";
+        const errors = validateRegister(email, password, displayName);
         setFieldErrors(errors);
         if (Object.keys(errors).length > 0) return;
 
